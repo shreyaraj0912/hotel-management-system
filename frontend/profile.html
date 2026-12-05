@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10233f">
+  <title>Profile | StayWise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar">
+      <a class="brand brand-light" href="dashboard.html"><span class="brand-mark">S</span><span>StayWise</span></a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link" href="dashboard.html"><span class="nav-icon">⌂</span>Overview</a>
+        <a class="nav-link" href="rooms.html"><span class="nav-icon">▦</span>Rooms</a>
+        <a class="nav-link" href="customers.html"><span class="nav-icon">♙</span>Customers</a>
+        <a class="nav-link" href="bookings.html"><span class="nav-icon">▣</span>Bookings</a>
+        <a class="nav-link" href="billing.html"><span class="nav-icon">＄</span>Billing</a>
+        <a class="nav-link active" href="profile.html" aria-current="page"><span class="nav-icon">◉</span>Profile</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="property-card"><span class="property-avatar">H</span><span><strong>Himawari Inns</strong><small>Kosi · 6 rooms</small></span><span class="property-dots">···</span></div>
+        <a class="nav-link logout-link" href="login.html"><span class="nav-icon">↪</span>Sign out</a>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="app-sidebar" aria-expanded="false">☰</button>
+        <div class="breadcrumbs">Workspace <span>/</span> <strong>Profile</strong></div>
+        <div class="topbar-actions"><span class="today-label">Saturday, December 5, 2026</span><button class="avatar-button" type="button" aria-label="Admin profile">S</button></div>
+      </header>
+      <div class="page-content">
+        <div class="page-heading">
+          <div><span class="eyebrow">ACCOUNT SETTINGS</span><h1>Profile</h1><p class="muted">Manage your personal and hotel details.</p></div>
+        </div>
+        <section class="profile-card content-card" aria-label="Profile details">
+          <div class="profile-main">
+            <div class="profile-photo-placeholder" role="img" aria-label="Profile photo placeholder with the letter S">
+              <span class="profile-initials">S</span><span class="profile-photo-caption">PHOTO</span>
+            </div>
+            <div class="profile-info">
+              <span class="eyebrow">PROFILE DETAILS</span>
+              <h2>Sumit Sir</h2>
+              <p class="profile-role">Hotel Owner / Administrator</p>
+              <dl class="profile-detail-list">
+                <div class="profile-detail"><dt>Hotel</dt><dd>Himawari Inns</dd></div>
+                <div class="profile-detail"><dt>App</dt><dd>StayWise</dd></div>
+                <div class="profile-detail"><dt>Email</dt><dd><a href="mailto:sumit@himawariinns.com">sumit@himawariinns.com</a></dd></div>
+                <div class="profile-detail"><dt>Phone</dt><dd><a href="tel:+919876543210">+91 98765 43210</a></dd></div>
+                <div class="profile-detail"><dt>Address</dt><dd>Kosi, Uttar Pradesh, India</dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="profile-actions">
+            <button class="button button-primary" type="button" data-placeholder-action="Profile editing">Edit Profile</button>
+            <button class="button button-outline" type="button" data-placeholder-action="Password change">Change Password</button>
+            <button class="button button-outline" type="button" data-profile-logout>Logout</button>
+          </div>
+        </section>
+        <footer class="page-footer">© 2026 StayWise <span>Profile details are shown in demo mode.</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
