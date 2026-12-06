@@ -1,216 +1,190 @@
-# **Hotel Management System**
+Database Documentation – StayWise
 
-# 
+Hotel Room Management System
 
-## Database Documentation
+1. Project Overview
 
+StayWise is a Hotel Room Management System developed as part of the Backend (Node.js) project. The database is used to store and manage hotel rooms, room types, customer details, bookings, and billing information.
 
+2. Database Information
 
-### 1\. Introduction
+- Database Name: "hotelDB"
+- Database Platform: MongoDB Atlas
+- Cluster Name: "HotelCluster"
+- Database Type: NoSQL Database
 
+3. Collections
 
+The database contains the following five collections:
 
-This project is based on a Hotel Management System. The main purpose of this project is to manage hotel rooms, customers, bookings and payments in one place.
+Collection Name| Purpose
+"users"| Stores user registration and login details.
+"rooms"| Stores hotel room details, prices, capacity, and availability status.
+"roomTypes"| Stores different room categories, descriptions, and amenities.
+"bookings"| Stores customer room booking information.
+"bills"| Stores billing and payment information.
 
+4. Collection Details
 
+A. Users Collection
 
-I have worked on the database part of this project using MySQL. I created the database and different tables to store the required information.
+The "users" collection is used to store registered user information.
 
+Purpose:
 
+- Store user registration details.
+- Maintain email addresses for user accounts.
+- Support login and authentication.
 
-### 2\. Database Name
+Index:
 
+- "email_1" – Unique index.
+- "_id_" – Default MongoDB unique index.
 
+Current Documents: 0
 
-Database Name: "hotel\_management"
+User records will be added when users register through the application.
 
+B. Rooms Collection
 
+The "rooms" collection stores information about hotel rooms.
 
-### 3\. Tables Created
+Fields:
 
+- "roomNumber" – Room number.
+- "roomType" – Type of room.
+- "price" – Price per night.
+- "capacity" – Maximum number of guests.
+- "status" – Room availability status.
 
+Sample Room Data:
 
-I have created five tables in the database.
+Room No.| Room Type| Price| Capacity| Status
+101| Standard| ₹1500| 2| Available
+102| Deluxe| ₹2500| 2| Available
+103| Suite| ₹4000| 4| Maintenance
+104| Premium| ₹3500| 3| Available
 
+Index: "roomNumber_1"
 
+Current Documents: 4
 
-#### 1\. Users Table
+C. RoomTypes Collection
 
+The "roomTypes" collection stores different categories of hotel rooms.
 
+Fields:
 
-This table stores the login details of users.
+- "typeName" – Name of the room category.
+- "capacity" – Maximum guest capacity.
+- "basePrice" – Base price of the room.
+- "description" – Description of the room.
+- "amenities" – List of facilities available.
 
+Room Categories:
 
+1. Standard
+2. Deluxe
+3. Suite
+4. Premium
 
-\- user\_id
+Index: "typeName_1"
 
-\- username
+Current Documents: 4
 
-\- email
+D. Bookings Collection
 
-\- password
+The "bookings" collection stores customer room booking details.
 
-\- role
+Fields in the sample document:
 
+- "bookingId" – Unique booking identifier.
+- "customerName" – Customer name.
+- "roomNumber" – Booked room number.
+- "checkIn" – Check-in date.
+- "checkOut" – Check-out date.
+- "status" – Booking status.
 
+Sample Booking:
 
-#### 2\. Customers Table
+- Booking ID: BK001
+- Customer Name: Rahul Sharma
+- Room Number: 101
+- Check-in: 10 December 2026
+- Check-out: 12 December 2026
+- Status: Confirmed
 
+Index: "bookingId_1"
 
+Current Documents: 1
 
-This table stores the personal details of customers.
+E. Bills Collection
 
+The "bills" collection stores customer billing and payment details.
 
+Fields in the sample document:
 
-\- customer\_id
+- "billId" – Unique bill identifier.
+- "customerName" – Customer name.
+- "roomNumber" – Room number.
+- "amount" – Total bill amount.
+- "paymentStatus" – Payment status.
 
-\- customer\_name
+Sample Bill:
 
-\- email
+- Bill ID: BILL001
+- Customer Name: Rahul Sharma
+- Room Number: 101
+- Amount: ₹3000
+- Payment Status: Paid
 
-\- phone
+Index: "billId_1"
 
-\- address
+Current Documents: 1
 
+5. Database Indexing
 
+Indexes are created to improve query performance and help retrieve records efficiently.
 
-#### 3\. Rooms Table
+The following indexes are configured:
 
+Collection| Index
+users| email_1 (Unique)
+rooms| roomNumber_1
+roomTypes| typeName_1
+bookings| bookingId_1
+bills| billId_1
 
+MongoDB also creates a default unique "_id_" index for every collection.
 
-This table stores information about hotel rooms.
+6. Database Summary
 
+Collection| Current Documents
+users| 0
+rooms| 4
+roomTypes| 4
+bookings| 1
+bills| 1
+Total| 10
 
+7. Database Management
 
-\- room\_id
+MongoDB Atlas is used to manage the database.
 
-\- room\_number
+The following operations are performed:
 
-\- room\_type
+- Created the "hotelDB" database.
+- Created five collections.
+- Inserted sample documents into the collections.
+- Configured indexes for efficient data retrieval.
+- Verified collections and documents through MongoDB Atlas.
 
-\- price
+8. Conclusion
 
-\- status
+The MongoDB database for the StayWise Hotel Room Management System has been created successfully. It contains five collections for managing users, rooms, room categories, bookings, and billing information.
 
+The database structure provides the foundation for connecting the application backend with MongoDB and managing hotel operations efficiently.
 
+---
 
-#### 4\. Bookings Table
-
-
-
-This table stores the booking details of customers.
-
-
-
-\- booking\_id
-
-\- customer\_id
-
-\- room\_id
-
-\- check\_in
-
-\- check\_out
-
-\- booking\_status
-
-
-
-#### 5\. Payments Table
-
-#### 
-
-This table stores payment-related information.
-
-
-
-\- payment\_id
-
-\- booking\_id
-
-\- amount
-
-\- payment\_date
-
-\- payment\_status
-
-
-
-### 4\. Primary Keys
-
-
-
-Primary keys are used to identify each record uniquely.
-
-
-
-I have used the following primary keys:
-
-
-
-\- users – user\_id
-
-\- customers – customer\_id
-
-\- rooms – room\_id
-
-\- bookings – booking\_id
-
-\- payments – payment\_id
-
-
-
-### 5\. Foreign Keys
-
-### 
-
-Foreign keys are used to connect different tables.
-
-
-
-I have created the following relationships:
-
-
-
-\- customer\_id in bookings is connected to customers.
-
-\- room\_id in bookings is connected to rooms.
-
-\- booking\_id in payments is connected to bookings.
-
-
-
-#### 6\. Tools Used
-
-
-
-\- MySQL
-
-\- MySQL Workbench
-
-\- GitHub Desktop
-
-
-
-### 7\. Work Done
-
-
-
-In this part of the project, I created the hotel\_management database and its five tables. I also added primary keys and foreign keys to connect the tables.
-
-
-
-I executed the SQL queries in MySQL Workbench and checked the tables and their columns.
-
-
-
-I also uploaded my SQL file to the GitHub repository.
-
-
-
-8\. Conclusion
-
-
-
-The database structure for the Hotel Management System has been created successfully. It contains separate tables for users, customers, rooms, bookings and payments. This database will be used for the backend development of the project.
-
+Database Contribution: Database Design, MongoDB Atlas Setup, Collection Creation, Sample Data Insertion, and Index Configuration.
